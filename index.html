@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>অন্যতম ভিজ্যুয়ালস | Onnotom Visuals — ডিজাইন ও প্রিন্টিং সেবা</title>
+  <meta name="description" content="অন্যতম ভিজ্যুয়ালস — আপনার ভাবনা, আমাদের সৃষ্টিতে। আশুলিয়া, ঢাকায় স্টিকার, আইডি কার্ড, ব্যানার, পোস্টার, ভিজিটিং কার্ডসহ ডিজিটাল, অফসেট ও সাবলিমেশন প্রিন্টিং সেবা।">
+  <meta name="theme-color" content="#07332f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:title" content="অন্যতম ভিজ্যুয়ালস | Onnotom Visuals">
+  <meta property="og:description" content="আপনার ভাবনা, আমাদের সৃষ্টিতে। ডিজাইন ও প্রিন্টিং সেবা — খেজুর বাগান, আশুলিয়া, ঢাকা-১৩৪১।">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307332f'/%3E%3Cpath d='M18 45V19h7l14 17V19h7v26h-7L25 28v17z' fill='%23d4af37'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-950: #042421;
+      --teal-900: #07332f;
+      --teal-800: #0a4540;
+      --teal-700: #0e5a53;
+      --teal-100: #dceeea;
+      --teal-50: #f2f8f7;
+      --gold: #d4af37;
+      --gold-light: #f3d97b;
+      --gold-dark: #9a7b1c;
+      --ink: #172321;
+      --muted: #5d6d6a;
+      --line: #dce7e4;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(4, 36, 33, .16);
+      --shadow-small: 0 12px 32px rgba(4, 36, 33, .10);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: var(--gold); color: var(--teal-950); }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -80px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--teal-950);
+      font-weight: 700;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 14px; }
+
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 36, 33, .94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, .22);
+      color: var(--white);
+    }
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 13px; min-width: max-content; }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(212, 175, 55, .65);
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(212,175,55,.22), rgba(255,255,255,.04));
+      color: var(--gold-light);
+      font-family: "Noto Sans Bengali", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.025);
+    }
+    .brand-text { display: grid; line-height: 1.25; }
+    .brand-text strong { font-family: "Noto Sans Bengali", sans-serif; font-size: 1.12rem; letter-spacing: .01em; }
+    .brand-text span { color: #b9d2ce; font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; }
+
+    .main-nav { display: flex; align-items: center; gap: 30px; }
+    .main-nav a { position: relative; padding: 8px 0; color: #e8f2f0; font-weight: 500; }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--gold);
+      transition: right .25s ease;
+    }
+    .main-nav a:hover::after, .main-nav a:focus-visible::after { right: 0; }
+    .nav-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 17px !important;
+      border: 1px solid rgba(212,175,55,.7);
+      border-radius: 999px;
+      color: var(--gold-light) !important;
+      font-weight: 700;
+    }
+    .nav-call::after { display: none; }
+    .nav-call:hover { background: rgba(212,175,55,.12); }
+    .nav-call svg { width: 18px; height: 18px; }
+
+    .menu-button {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      cursor: pointer;
+    }
+    .menu-button svg { width: 24px; height: 24px; vertical-align: middle; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(212,175,55,.24), transparent 30rem),
+        radial-gradient(circle at 8% 90%, rgba(14,90,83,.72), transparent 34rem),
+        linear-gradient(135deg, var(--teal-950), var(--teal-900) 52%, #0b4b45);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .32;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 88px);
+      padding: clamp(72px, 10vw, 126px) 0 clamp(76px, 10vw, 118px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      padding: 7px 14px;
+      border: 1px solid rgba(212,175,55,.42);
+      border-radius: 999px;
+      background: rgba(212,175,55,.10);
+      color: var(--gold-light);
+      font-size: .95rem;
+      font-weight: 600;
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(212,175,55,.14); }
+    h1, h2, h3 { font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif; line-height: 1.28; }
+    h1 { margin: 0; font-size: clamp(2.75rem, 6.4vw, 5.35rem); font-weight: 800; letter-spacing: -.025em; }
+    h1 .gold { color: var(--gold-light); }
+    .tagline {
+      margin: 22px 0 0;
+      font-family: "Noto Sans Bengali", sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 600;
+      color: #f6e8b4;
+    }
+    .hero-copy { max-width: 660px; margin: 18px 0 0; color: #c9ddd9; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--teal-950); box-shadow: 0 14px 34px rgba(212,175,55,.24); }
+    .btn-gold:hover { box-shadow: 0 18px 40px rgba(212,175,55,.32); }
+    .btn-outline { border-color: rgba(255,255,255,.34); background: rgba(255,255,255,.06); color: var(--white); }
+    .btn-outline:hover { border-color: rgba(212,175,55,.72); background: rgba(255,255,255,.10); }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; color: #a9c6c1; font-size: .96rem; }
+    .hero-note span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-note svg { width: 18px; height: 18px; color: var(--gold); }
+
+    .hero-visual { position: relative; min-height: 520px; }
+    .visual-card {
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .visual-main { inset: 34px 42px 72px 24px; padding: 34px; transform: rotate(-2deg); }
+    .visual-main::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(212,175,55,.38);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+    .visual-kicker { margin: 0; color: var(--gold-light); font-weight: 700; letter-spacing: .08em; }
+    .visual-title { margin: 12px 0 0; font-family: "Noto Sans Bengali", sans-serif; font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.25; }
+    .visual-text { max-width: 380px; margin: 16px 0 0; color: #c9ddd9; }
+    .print-types { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .print-types span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.13); font-size: .92rem; }
+    .visual-mini {
+      right: 0;
+      bottom: 12px;
+      width: min(78%, 340px);
+      padding: 22px 24px;
+      transform: rotate(2deg);
+      background: linear-gradient(145deg, #fff8dc, #f2dc8c);
+      color: var(--teal-950);
+    }
+    .visual-mini strong { display: block; font-family: "Noto Sans Bengali", sans-serif; font-size: 1.18rem; line-height: 1.45; }
+    .visual-mini span { color: #66551c; }
+    .visual-badge {
+      position: absolute;
+      top: 0;
+      right: 22px;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--teal-950);
+      text-align: center;
+      font-family: "Noto Sans Bengali", sans-serif;
+      font-weight: 800;
+      line-height: 1.35;
+      box-shadow: 0 20px 44px rgba(0,0,0,.24);
+      transform: rotate(8deg);
+    }
+    .color-dots { display: flex; gap: 9px; margin-top: 34px; }
+    .color-dots i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.72); }
+    .color-dots i:nth-child(1) { background: #0e5a53; }
+    .color-dots i:nth-child(2) { background: var(--gold); }
+    .color-dots i:nth-child(3) { background: #f5f0df; }
+    .color-dots i:nth-child(4) { background: #173f3a; }
+
+    section { padding: clamp(72px, 9vw, 112px) 0; }
+    .section-head { max-width: 760px; margin-bottom: 44px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-label { margin: 0 0 10px; color: var(--gold-dark); font-weight: 700; letter-spacing: .08em; }
+    h2 { margin: 0; color: var(--teal-950); font-size: clamp(2rem, 4.2vw, 3.25rem); font-weight: 800; letter-spacing: -.018em; }
+    .section-head p:last-child { margin: 14px 0 0; color: var(--muted); font-size: 1.07rem; }
+
+    .services { background: linear-gradient(180deg, var(--teal-50), var(--white)); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .service-card {
+      min-height: 176px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.92);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(212,175,55,.72); box-shadow: var(--shadow-small); }
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--teal-900);
+      color: var(--gold-light);
+    }
+    .icon-box svg { width: 27px; height: 27px; }
+    .service-card h3 { margin: 0; color: var(--teal-950); font-size: 1.18rem; }
+    .service-card p { margin: 7px 0 0; color: var(--muted); font-size: .96rem; line-height: 1.65; }
+    .service-note {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-top: 28px;
+      padding: 22px 24px;
+      border: 1px solid rgba(212,175,55,.48);
+      border-radius: 20px;
+      background: #fffaf0;
+      color: #5f501d;
+    }
+    .service-note svg { width: 26px; height: 26px; flex: 0 0 auto; color: var(--gold-dark); margin-top: 3px; }
+    .service-note p { margin: 0; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .why-card { padding: 30px 26px; border-top: 4px solid var(--gold); border-radius: 0 0 22px 22px; background: var(--white); box-shadow: var(--shadow-small); }
+    .why-number { color: rgba(14,90,83,.18); font-family: "Noto Sans Bengali", sans-serif; font-size: 2.5rem; font-weight: 800; line-height: 1; }
+    .why-card h3 { margin: 16px 0 8px; color: var(--teal-950); font-size: 1.25rem; }
+    .why-card p { margin: 0; color: var(--muted); }
+
+    .process { color: var(--white); background: radial-gradient(circle at 12% 0%, rgba(212,175,55,.18), transparent 28rem), linear-gradient(135deg, var(--teal-950), var(--teal-800)); }
+    .process h2 { color: var(--white); }
+    .process .section-label { color: var(--gold-light); }
+    .process .section-head p:last-child { color: #bcd4d0; }
+    .process-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .process-grid::before { content: ""; position: absolute; top: 37px; left: 12%; right: 12%; border-top: 2px dashed rgba(212,175,55,.38); }
+    .process-step { position: relative; padding: 0 8px; text-align: center; }
+    .step-icon {
+      position: relative;
+      z-index: 1;
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border: 1px solid rgba(212,175,55,.55);
+      border-radius: 50%;
+      background: var(--teal-900);
+      color: var(--gold-light);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.035);
+    }
+    .step-icon svg { width: 34px; height: 34px; }
+    .process-step h3 { margin: 0 0 8px; font-size: 1.28rem; }
+    .process-step p { margin: 0; color: #bcd4d0; }
+
+    .contact-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 28px; align-items: stretch; }
+    .contact-panel { padding: clamp(30px, 5vw, 48px); border-radius: var(--radius); background: var(--teal-950); color: var(--white); box-shadow: var(--shadow); }
+    .contact-panel h3 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+    .contact-panel > p { margin: 14px 0 0; color: #bcd4d0; }
+    .owner { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); }
+    .owner span { display: block; color: #9fc0bb; font-size: .94rem; }
+    .owner strong { font-family: "Noto Sans Bengali", sans-serif; font-size: 1.35rem; }
+    .contact-list { display: grid; gap: 16px; }
+    .contact-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    a.contact-item:hover { transform: translateY(-3px); border-color: rgba(212,175,55,.72); box-shadow: var(--shadow-small); }
+    .contact-item .icon-box { margin: 0; flex: 0 0 auto; }
+    .contact-item span { display: block; color: var(--muted); font-size: .94rem; }
+    .contact-item strong { display: block; color: var(--teal-950); font-family: "Noto Sans Bengali", sans-serif; font-size: 1.13rem; line-height: 1.55; overflow-wrap: anywhere; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn-teal { background: var(--teal-800); color: var(--white); }
+    .btn-teal:hover { background: var(--teal-700); }
+    .btn-light { border-color: var(--line); background: var(--teal-50); color: var(--teal-950); }
+
+    footer { padding: 38px 0; background: #03201d; color: #a9c6c1; }
+    .footer-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-brand { color: var(--white); font-family: "Noto Sans Bengali", sans-serif; font-size: 1.12rem; font-weight: 700; }
+    .footer-wrap p { margin: 4px 0 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .floating-whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: #128c4a;
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: 0 16px 38px rgba(0,0,0,.24);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .floating-whatsapp:hover { transform: translateY(-3px); background: #0e7a3f; }
+    .floating-whatsapp svg { width: 22px; height: 22px; }
+
+    @media (max-width: 1020px) {
+      .service-grid, .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { width: min(100%, 620px); margin-inline: auto; }
+      .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 20px; }
+      .process-grid::before { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      html { scroll-padding-top: 82px; }
+      .container { width: min(calc(100% - 32px), var(--max)); }
+      .nav-wrap { min-height: 70px; }
+      .menu-button { display: block; }
+      .main-nav {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 16px;
+        right: 16px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 16px;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 20px;
+        background: rgba(4,36,33,.98);
+        box-shadow: var(--shadow);
+      }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 11px 12px; border-radius: 12px; }
+      .main-nav a:hover { background: rgba(255,255,255,.07); }
+      .main-nav a::after { display: none; }
+      .nav-call { justify-content: center; margin-top: 8px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-wrap { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+      .brand-text span { display: none; }
+      .brand-mark { width: 44px; height: 44px; border-radius: 13px; }
+      .hero-grid { padding-top: 58px; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .hero-visual { min-height: 470px; }
+      .visual-main { inset: 42px 8px 82px 0; padding: 30px 26px; }
+      .visual-badge { right: 4px; width: 96px; height: 96px; font-size: .92rem; }
+      .visual-mini { width: 88%; }
+      .service-grid, .why-grid, .process-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .contact-item { padding: 20px; }
+      .floating-whatsapp { right: 14px; bottom: 14px; padding: 12px 15px; }
+      .floating-whatsapp span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">মূল অংশে যান</a>
+
+  <!-- Inline SVG icon library -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="icon-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="icon-sticker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l6 6v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M15 3v6h6M3 15c3 0 5 2 5 5"/></symbol>
+      <symbol id="icon-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2.2"/><path d="M5.2 16.5c.7-1.4 1.6-2.1 2.8-2.1s2.1.7 2.8 2.1M14.5 9.5h4M14.5 13h4M14.5 16.5h2.5"/></symbol>
+      <symbol id="icon-banner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M20 4v16M4 6h16v9H4z"/><path d="M7 10h10M7 13h6"/></symbol>
+      <symbol id="icon-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></symbol>
+      <symbol id="icon-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8M5 5h11l3 3-3 3H5z"/><path d="M8 8h6"/></symbol>
+      <symbol id="icon-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L19 7v14.5H6z"/><path d="M14 2.5V7h5M9 12h6M9 16h6"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2.5H6.5A2.5 2.5 0 0 0 4 5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01"/></symbol>
+      <symbol id="icon-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7M9.5 9l1.8 1.8L15 7"/></symbol>
+      <symbol id="icon-mug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v10a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 8h1.5a3.5 3.5 0 0 1 0 7H17M7 2.5c0 1 .8 1.2.8 2.2M11 2.5c0 1 .8 1.2.8 2.2"/></symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5"/></symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></symbol>
+      <symbol id="icon-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M13 6v2M13 11v2M13 16v2"/></symbol>
+      <symbol id="icon-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h12V21l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+      <symbol id="icon-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 4-5 3 2 4 2-1v10h9V10l2 1 2-4-5-3a4 4 0 0 1-7 0z"/></symbol>
+      <symbol id="icon-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 0 1 16 0z"/><path d="M2.5 16h19M12 8V5.5M8.5 9.5 6 16M15.5 9.5 18 16"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+      <symbol id="icon-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6zM17.5 12h.01"/></symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/><path d="m12.5 7.5 4 4M4 22h16"/></symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.7 8.5 4.6v9.4L12 21.3l-8.5-4.6V7.3z"/><path d="m3.5 7.3 8.5 4.6 8.5-4.6M12 11.9v9.4"/></symbol>
+      <symbol id="icon-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="অন্যতম ভিজ্যুয়ালস — হোম">
+        <span class="brand-mark" aria-hidden="true">অ</span>
+        <span class="brand-text">
+          <strong>অন্যতম ভিজ্যুয়ালস</strong>
+          <span>Onnotom Visuals</span>
+        </span>
+      </a>
+
+      <button class="menu-button" type="button" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="main-nav">
+        <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="প্রধান মেনু">
+        <a href="#services">সার্ভিসসমূহ</a>
+        <a href="#why">কেন আমরা</a>
+        <a href="#process">কাজের ধরন</a>
+        <a href="#contact">যোগাযোগ</a>
+        <a class="nav-call" href="tel:+8801352182924">
+          <svg aria-hidden="true"><use href="#icon-phone"></use></svg>
+          কল করুন
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">ডিজাইন ও প্রিন্টিং সেবা</p>
+          <h1 id="hero-title">অন্যতম <span class="gold">ভিজ্যুয়ালস</span></h1>
+          <p class="tagline">আপনার ভাবনা, আমাদের সৃষ্টিতে।</p>
+          <p class="hero-copy">প্রতিষ্ঠান, ব্যবসা ও ব্যক্তিগত প্রয়োজনের জন্য পরিপাটি ডিজাইন এবং মানসম্মত প্রিন্টিং — স্টিকার ও আইডি কার্ড থেকে ব্যানার, পোস্টার, প্রকাশনা ও কাস্টম পণ্য পর্যন্ত।</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="tel:+8801352182924">
+              <svg aria-hidden="true"><use href="#icon-phone"></use></svg>
+              কল করুন
+            </a>
+            <a class="btn btn-outline" href="https://wa.me/8801352182924" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#icon-message"></use></svg>
+              হোয়াটসঅ্যাপ
+            </a>
+            <a class="btn btn-outline" href="https://facebook.com/OnyotomoVisuals" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#icon-facebook"></use></svg>
+              ফেসবুক পেজ
+            </a>
+          </div>
+
+          <div class="hero-note" aria-label="সেবার বৈশিষ্ট্য">
+            <span><svg aria-hidden="true"><use href="#icon-check"></use></svg>ডিজাইন ও প্রিন্ট এক ঠিকানায়</span>
+            <span><svg aria-hidden="true"><use href="#icon-check"></use></svg>প্রিন্টের আগে প্রিভিউ</span>
+            <span><svg aria-hidden="true"><use href="#icon-check"></use></svg>আশুলিয়া, ঢাকা</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card visual-main">
+            <p class="visual-kicker">ONNOTOM VISUALS</p>
+            <p class="visual-title">ডিজাইন থেকে<br>প্রিন্ট পর্যন্ত</p>
+            <p class="visual-text">আপনার প্রয়োজন অনুযায়ী সাজানো ডিজাইন, যত্নে প্রস্তুত প্রিন্ট।</p>
+            <div class="print-types">
+              <span>ডিজিটাল প্রিন্ট</span>
+              <span>অফসেট প্রিন্ট</span>
+              <span>সাবলিমেশন প্রিন্ট</span>
+            </div>
+            <div class="color-dots"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="visual-badge">আপনার ভাবনা<br>আমাদের সৃষ্টিতে</div>
+          <div class="visual-card visual-mini">
+            <strong>অর্ডার ও তথ্যের জন্য যোগাযোগ করুন</strong>
+            <span>01352 18 29 24</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">আমাদের সেবা</p>
+          <h2 id="services-title">সার্ভিসসমূহ</h2>
+          <p>শিক্ষাপ্রতিষ্ঠান, ব্যবসা, সংগঠন ও ব্যক্তিগত প্রয়োজনের জন্য ডিজাইন ও প্রিন্টিংয়ের বিস্তৃত সেবা।</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-sticker"></use></svg></div><h3>স্টিকার</h3><p>পণ্য, প্যাকেজিং ও প্রচারণার জন্য কাস্টম স্টিকার।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-id"></use></svg></div><h3>আইডি কার্ড</h3><p>শিক্ষার্থী, কর্মী ও সদস্যদের পরিচয়পত্র ডিজাইন ও প্রিন্ট।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-banner"></use></svg></div><h3>ব্যানার ও ফেস্টুন</h3><p>অনুষ্ঠান, প্রচারণা ও প্রতিষ্ঠানের জন্য বড় আকারের প্রিন্ট।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-poster"></use></svg></div><h3>পোস্টার</h3><p>ঘোষণা, বিজ্ঞাপন ও সচেতনতামূলক পোস্টার।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-sign"></use></svg></div><h3>সাইনবোর্ড</h3><p>দোকান ও প্রতিষ্ঠানের পরিচিতি তুলে ধরার সাইনবোর্ড।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-form"></use></svg></div><h3>ভর্তি ফরম</h3><p>শিক্ষাপ্রতিষ্ঠানের ভর্তি ও আবেদন ফরম।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-book"></use></svg></div><h3>প্রসপেক্টাস ও ব্রোশিওর</h3><p>প্রতিষ্ঠান ও সেবার তথ্য সুন্দরভাবে উপস্থাপনের প্রকাশনা।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-calendar"></use></svg></div><h3>ক্যালেন্ডার ও ডায়েরি</h3><p>বছরজুড়ে ব্যবহারের জন্য কাস্টম ক্যালেন্ডার ও ডায়েরি।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-award"></use></svg></div><h3>প্লেট ও স্মারক প্রিন্ট</h3><p>সম্মাননা, পুরস্কার ও স্মারকের জন্য প্রিন্টিং।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-mug"></use></svg></div><h3>মগ প্রিন্ট</h3><p>উপহার ও ব্র্যান্ড প্রচারণার জন্য কাস্টম মগ।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-key"></use></svg></div><h3>চাবির রিং</h3><p>ছবি, লোগো বা লেখাসহ ব্যক্তিগত ও প্রচারণামূলক রিং।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-card"></use></svg></div><h3>ভিজিটিং কার্ড</h3><p>পেশাদার পরিচয়ের জন্য মার্জিত ভিজিটিং কার্ড।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-ticket"></use></svg></div><h3>কুপন</h3><p>অফার, অনুষ্ঠান ও সেবার জন্য ছাপানো কুপন।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-receipt"></use></svg></div><h3>রসিদ বই ও ক্যাশ মেমো</h3><p>ব্যবসায়িক লেনদেনের জন্য প্রয়োজনীয় বই ও মেমো।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-shirt"></use></svg></div><h3>টি-শার্ট ও জার্সি</h3><p>দল, প্রতিষ্ঠান ও অনুষ্ঠানের জন্য কাস্টম পোশাক প্রিন্ট।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-cap"></use></svg></div><h3>ক্যাপ</h3><p>লোগো ও লেখাসহ প্রচারণামূলক ক্যাপ।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-mail"></use></svg></div><h3>দাওয়াত কার্ড ও খাম</h3><p>বিশেষ অনুষ্ঠানের জন্য রুচিশীল কার্ড ও মানানসই খাম।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-printer"></use></svg></div><h3>ডিজিটাল প্রিন্ট</h3><p>স্বল্প পরিমাণ ও দ্রুত প্রয়োজনের জন্য ডিজিটাল প্রিন্টিং।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-book"></use></svg></div><h3>অফসেট প্রিন্ট</h3><p>বেশি পরিমাণের প্রকাশনা ও প্রচারণামূলক ছাপার কাজ।</p></article>
+          <article class="service-card"><div class="icon-box"><svg aria-hidden="true"><use href="#icon-shirt"></use></svg></div><h3>সাবলিমেশন প্রিন্ট</h3><p>পোশাক ও বিভিন্ন পণ্যে রঙিন কাস্টম প্রিন্ট।</p></article>
+        </div>
+
+        <div class="service-note">
+          <svg aria-hidden="true"><use href="#icon-info"></use></svg>
+          <p><strong>বিশেষ তথ্য:</strong> এক্সক্লুসিভ বা প্রিমিয়াম ডিজাইনের কাজে ডিজাইন চার্জ প্রযোজ্য। কাজের ধরন ও পরিমাণ অনুযায়ী বিস্তারিত জানতে সরাসরি যোগাযোগ করুন।</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-label">আমাদের প্রতিশ্রুতি</p>
+          <h2 id="why-title">কেন অন্যতম ভিজ্যুয়ালস?</h2>
+          <p>ভাবনাকে পরিষ্কার, পেশাদার ও ব্যবহারযোগ্য রূপ দিতে আমরা প্রতিটি ধাপে যত্ন নিই।</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <div class="why-number">০১</div>
+            <h3>ডিজাইন ও প্রিন্ট একসাথে</h3>
+            <p>আলাদা জায়গায় ছোটাছুটি না করে ডিজাইন থেকে প্রিন্ট পর্যন্ত প্রয়োজনীয় সেবা এক ঠিকানায় পাবেন।</p>
+          </article>
+          <article class="why-card">
+            <div class="why-number">০২</div>
+            <h3>প্রয়োজন অনুযায়ী সাজানো</h3>
+            <p>প্রতিষ্ঠান, অনুষ্ঠান বা ব্যবসার ধরন বুঝে লেখা, রঙ ও বিন্যাস সাজানো হয়।</p>
+          </article>
+          <article class="why-card">
+            <div class="why-number">০৩</div>
+            <h3>প্রিন্টের আগে প্রিভিউ</h3>
+            <p>চূড়ান্ত প্রিন্টের আগে ডিজাইন দেখে নেওয়ার সুযোগ থাকায় ভুল সংশোধন সহজ হয়।</p>
+          </article>
+          <article class="why-card">
+            <div class="why-number">০৪</div>
+            <h3>সরাসরি যোগাযোগ</h3>
+            <p>ফোন, হোয়াটসঅ্যাপ, ইমেইল বা ফেসবুক পেজের মাধ্যমে সরাসরি কথা বলে অর্ডার করা যায়।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head center">
+          <p class="section-label">সহজ ধাপ</p>
+          <h2 id="process-title">কাজের ধরন</h2>
+          <p>আপনার প্রয়োজন জানানো থেকে তৈরি পণ্য হাতে পাওয়া পর্যন্ত পুরো প্রক্রিয়াটি সহজ ও সুশৃঙ্খল।</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <div class="step-icon"><svg aria-hidden="true"><use href="#icon-message"></use></svg></div>
+            <h3>১. অর্ডার</h3>
+            <p>ফোন, হোয়াটসঅ্যাপ বা ফেসবুকে আপনার প্রয়োজন ও তথ্য জানান।</p>
+          </article>
+          <article class="process-step">
+            <div class="step-icon"><svg aria-hidden="true"><use href="#icon-pen"></use></svg></div>
+            <h3>২. ডিজাইন</h3>
+            <p>আপনার ভাবনা ও প্রয়োজন অনুযায়ী ডিজাইন প্রস্তুত করা হয়।</p>
+          </article>
+          <article class="process-step">
+            <div class="step-icon"><svg aria-hidden="true"><use href="#icon-eye"></use></svg></div>
+            <h3>৩. প্রিভিউ</h3>
+            <p>প্রিন্টের আগে ডিজাইন দেখে প্রয়োজনীয় সংশোধন জানাতে পারবেন।</p>
+          </article>
+          <article class="process-step">
+            <div class="step-icon"><svg aria-hidden="true"><use href="#icon-package"></use></svg></div>
+            <h3>৪. প্রিন্ট ও ডেলিভারি</h3>
+            <p>অনুমোদনের পর প্রিন্ট সম্পন্ন করে ডেলিভারির ব্যবস্থা করা হয়।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-label">যোগাযোগ</p>
+          <h2 id="contact-title">আপনার কাজের কথা বলুন</h2>
+          <p>ডিজাইন বা প্রিন্টিংয়ের প্রয়োজন হলে কল, হোয়াটসঅ্যাপ, ইমেইল অথবা ফেসবুক পেজে যোগাযোগ করুন।</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>অন্যতম ভিজ্যুয়ালস</h3>
+            <p>আপনার ভাবনা, আমাদের সৃষ্টিতে। ডিজাইন ও প্রিন্টিংয়ের জন্য আপনার প্রয়োজনটি জানান, আমরা কাজের ধরন অনুযায়ী পরবর্তী ধাপ বুঝিয়ে দেব।</p>
+            <div class="owner">
+              <span>মালিক ও ডিজাইনার</span>
+              <strong>ইয়ামীন আরাফাত</strong>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-gold" href="https://wa.me/8801352182924" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icon-message"></use></svg>
+                হোয়াটসঅ্যাপে লিখুন
+              </a>
+              <a class="btn btn-outline" href="https://facebook.com/OnyotomoVisuals" target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icon-facebook"></use></svg>
+                ফেসবুক পেজ
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-list">
+            <a class="contact-item" href="tel:+8809638038546">
+              <span class="icon-box"><svg aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+              <span><span>ফোন</span><strong>09638 03 85 46</strong></span>
+            </a>
+            <a class="contact-item" href="tel:+8801352182924">
+              <span class="icon-box"><svg aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+              <span><span>মোবাইল ও হোয়াটসঅ্যাপ</span><strong>01352 18 29 24</strong></span>
+            </a>
+            <a class="contact-item" href="mailto:onnotomovisuals@gmail.com">
+              <span class="icon-box"><svg aria-hidden="true"><use href="#icon-mail"></use></svg></span>
+              <span><span>ইমেইল</span><strong>onnotomovisuals@gmail.com</strong></span>
+            </a>
+            <div class="contact-item">
+              <span class="icon-box"><svg aria-hidden="true"><use href="#icon-map"></use></svg></span>
+              <span><span>ঠিকানা</span><strong>খেজুর বাগান, আশুলিয়া, ঢাকা-১৩৪১</strong></span>
+            </div>
+            <a class="contact-item" href="https://facebook.com/OnyotomoVisuals" target="_blank" rel="noopener">
+              <span class="icon-box"><svg aria-hidden="true"><use href="#icon-facebook"></use></svg></span>
+              <span><span>ফেসবুক</span><strong>facebook.com/OnyotomoVisuals</strong></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <div class="footer-brand">অন্যতম ভিজ্যুয়ালস</div>
+        <p>আপনার ভাবনা, আমাদের সৃষ্টিতে। © <span id="year">২০২৬</span> অন্যতম ভিজ্যুয়ালস। সর্বস্বত্ব সংরক্ষিত।</p>
+      </div>
+      <nav class="footer-links" aria-label="ফুটার মেনু">
+        <a href="#services">সার্ভিসসমূহ</a>
+        <a href="#why">কেন আমরা</a>
+        <a href="#process">কাজের ধরন</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/8801352182924" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে যোগাযোগ করুন">
+    <svg aria-hidden="true"><use href="#icon-message"></use></svg>
+    <span>হোয়াটসঅ্যাপ</span>
+  </a>
+
+  <script>
+    (function () {
+      var button = document.querySelector('.menu-button');
+      var nav = document.getElementById('main-nav');
+
+      if (button && nav) {
+        button.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('open');
+          button.setAttribute('aria-expanded', String(isOpen));
+          button.setAttribute('aria-label', isOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন');
+        });
+
+        nav.addEventListener('click', function (event) {
+          if (event.target.closest('a')) {
+            nav.classList.remove('open');
+            button.setAttribute('aria-expanded', 'false');
+            button.setAttribute('aria-label', 'মেনু খুলুন');
+          }
+        });
+      }
+
+      var year = document.getElementById('year');
+      if (year) {
+        year.textContent = new Date().getFullYear().toLocaleString('bn-BD', { useGrouping: false });
+      }
+    }());
+  </script>
+</body>
+</html>
